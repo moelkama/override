@@ -1,0 +1,51 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <unistd.h>
+#include <sys/types.h>
+#include <sys/wait.h>
+#include <sys/ptrace.h>
+#include <sys/prctl.h>
+#include <signal.h>
+
+int main(int argc, char **argv) {
+    pid_t child_pid;
+    int status = 0;
+    long syscall_num = 0;
+    char input_buffer[136];
+
+    memset(input_buffer, 0, sizeof(input_buffer));
+
+    child_pid = fork();
+
+    if (child_pid == 0) {
+        prctl(PR_SET_PDEATHSIG, SIGKILL);
+
+        ptrace(PTRACE_TRACEME, 0, NULL, NULL);
+
+        puts("Give me some shellcode, k");
+        
+        gets(input_buffer); 
+    }
+    else {
+        while (1) {
+            wait(&status);
+
+            if (WIFEXITED(status) || WIFSIGNALED(status)) {
+                puts("child is exiting...");
+                break;
+            }
+
+            syscall_num = ptrace(PTRACE_PEEKUSER, child_pid, 44, NULL);
+
+            if (syscall_num == 11) {
+                puts("no exec() for you");
+                
+                kill(child_pid, SIGKILL);
+                break;
+            }
+        }
+    }
+
+    return 0;
+}

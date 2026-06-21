@@ -1,0 +1,117 @@
+first i run the program:
+
+```bash
+./level00 
+***********************************
+* 	     -Level00 -		  *
+***********************************
+Password:
+```
+
+as it look the program read a password from stdin.
+
+i tryed to enter "hi" as input: 
+
+```bash
+./level00 
+***********************************
+* 	     -Level00 -		  *
+***********************************
+Password:hi
+
+Invalid Password!
+```
+
+probably there is a password should i found to get access 
+
+i start to read assembly code of the exec level00
+
+```bash
+echo 'disas main' | gdb -q level00
+```
+
+the main start with reserv 32 bytes: 
+```assm
+sub    $0x20,%esp
+```
+
+and then it print:
+
+```bash
+***********************************
+* 	     -Level00 -		  *
+***********************************
+Password:
+```
+
+```asm
+movl   $0x80485f0,(%esp)
+call   0x8048390 <puts@plt>
+movl   $0x8048614,(%esp)
+call   0x8048390 <puts@plt>
+movl   $0x80485f0,(%esp)
+call   0x8048390 <puts@plt>
+mov    $0x804862c,%eax
+mov    %eax,(%esp)
+call   0x8048380 <printf@plt>
+```
+
+and then it read from stdin using sanf() function:
+
+```asm
+mov    $0x8048636,%eax
+lea    0x1c(%esp),%edx
+mov    %edx,0x4(%esp)
+mov    %eax,(%esp)
+call   0x80483d0 <__isoc99_scanf@plt>
+```
+
+```bash
+(gdb) x/s 0x8048636
+0x8048636:	 "%d"
+```
+
+it's equal to:
+```c
+scanf("%d", &var);
+```
+and then
+
+```asm
+mov    0x1c(%esp),%eax
+cmp    $0x149c,%eax
+jne    0x804850d <main+121>
+movl   $0x8048639,(%esp)
+call   0x8048390 <puts@plt>
+movl   $0x8048649,(%esp)
+call   0x80483a0 <system@plt>
+mov    $0x0,%eax
+jmp    0x804851e <main+138>
+movl   $0x8048651,(%esp)
+call   0x8048390 <puts@plt>
+mov    $0x1,%eax
+```
+
+here the program start to compare the readed value by scanf with 0x149c (5276),
+
+equvalent to :
+```c
+if (var == 5276){
+    puts("\nAuthenticated!")
+    system("/bin/sh")
+}
+```
+
+so the solution is:
+
+```bash
+level00@OverRide:~$ ./level00 
+***********************************
+* 	     -Level00 -		  *
+***********************************
+Password:5276
+
+Authenticated!
+$ cat /home/users/level01/.pass
+uSq2ehEGT6c9S24zbshexZQBXUGrncxn5sD5QfGL
+```

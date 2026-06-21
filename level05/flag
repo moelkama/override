@@ -1,0 +1,9 @@
+h4GtNnaMs2kZFN92ymTr2DcJHAzMfzLW25Ep59mq
+
+int main(void){
+    reserve(0x90);
+    char buffer[x];
+    ///
+
+    fgets(buffer, 0x64(100), stdin);
+}

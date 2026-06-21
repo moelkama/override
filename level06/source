@@ -1,0 +1,69 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <sys/ptrace.h>
+
+int auth(char *login, unsigned int serial) {
+    login[strcspn(login, "\n")] = '\0';
+    
+    int len = strnlen(login, 32);
+    
+    if (len <= 5) {
+        return 1;
+    }
+
+    if (ptrace(PTRACE_TRACEME, 0, 1, 0) == -1) {
+        puts("\033[32m.---------------------------.");
+        puts("\033[31m| !! TAMPERING DETECTED !!  |");
+        puts("\033[32m'---------------------------'");
+        return 1;
+    }
+
+    unsigned int generated_serial = (login[3] ^ 0x1337) + 0x5eeded;
+
+    for (int i = 0; i < len; i++) {
+        if (login[i] <= 31) {
+            return 1;
+        }
+
+        int mixed_val = login[i] ^ generated_serial;
+        int remainder = mixed_val % 1337;
+        
+        generated_serial += remainder;
+    }
+
+    if (serial == generated_serial) {
+        return 0; // Success
+    }
+    
+    return 1; // Failure
+}
+
+int main(int argc, char **argv) {
+    char login[32];
+    unsigned int serial;
+
+    puts("************************************");
+    puts("*\t\tlevel06\t\t  *");
+    puts("************************************");
+    printf("-> Enter Login: ");
+    
+    fgets(login, 32, stdin);
+
+    puts("************************************");
+    puts("***** NEW ACCOUNT DETECTED ********");
+    puts("************************************");
+    printf("-> Enter Serial: ");
+    
+    if (__isoc99_scanf("%u", &serial) != 1) {
+        return 1;
+    }
+
+    if (auth(login, serial) == 0) {
+        puts("Authenticated!");
+        system("/bin/sh");
+        return 0;
+    }
+
+    return 1;
+}
