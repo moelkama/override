@@ -1,31 +1,6 @@
-(gdb) info functions
-All defined functions:
+## main:
 
-Non-debugging symbols:
-0x08048338  _init
-0x08048380  printf
-0x08048380  printf@plt
-0x08048390  puts
-0x08048390  puts@plt
-0x080483a0  system
-0x080483a0  system@plt
-0x080483b0  __gmon_start__
-0x080483b0  __gmon_start__@plt
-0x080483c0  __libc_start_main
-0x080483c0  __libc_start_main@plt
-0x080483d0  __isoc99_scanf
-0x080483d0  __isoc99_scanf@plt
-0x080483e0  _start
-0x08048410  __do_global_dtors_aux
-0x08048470  frame_dummy
-0x08048494  main
-0x08048520  __libc_csu_init
-0x08048590  __libc_csu_fini
-0x08048592  __i686.get_pc_thunk.bx
-0x080485a0  __do_global_ctors_aux
-0x080485cc  _fini
-(gdb) disas main
-Dump of assembler code for function main:
+```asm
    0x08048494 <+0>:	push   %ebp
    0x08048495 <+1>:	mov    %esp,%ebp
    0x08048497 <+3>:	and    $0xfffffff0,%esp
@@ -57,19 +32,5 @@ Dump of assembler code for function main:
    0x08048514 <+128>:	call   0x8048390 <puts@plt>
    0x08048519 <+133>:	mov    $0x1,%eax
    0x0804851e <+138>:	leave  
-   0x0804851f <+139>:	ret    
-End of assembler dump.
-(gdb) x/s 0x80485f0
-0x80485f0:	 '*' <repeats 35 times>
-(gdb) x/s 0x8048614
-0x8048614:	 "* \t     -Level00 -\t\t  *"
-(gdb) x/s 0x804862c
-0x804862c:	 "Password:"
-(gdb) x/s 0x8048636
-0x8048636:	 "%d"
-(gdb) x/s 0x8048639
-0x8048639:	 "\nAuthenticated!"
-(gdb) x/s 0x8048649
-0x8048649:	 "/bin/sh"
-(gdb) x/s 0x8048651
-0x8048651:	 "\nInvalid Password!"
+   0x0804851f <+139>:	ret
+```

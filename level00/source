@@ -7,7 +7,7 @@ int main(void)
 
     puts("***********************************");
     puts("* \t     -Level00 -\t\t  *");
-    puts(line);
+    puts("***********************************");
 
     printf("%s", "password:");
 
