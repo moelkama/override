@@ -33,10 +33,10 @@ int auth(char *login, unsigned int serial) {
     }
 
     if (serial == generated_serial) {
-        return 0; // Success
+        return 0;
     }
     
-    return 1; // Failure
+    return 1;
 }
 
 int main(int argc, char **argv) {

@@ -2,49 +2,40 @@
 #include <stdlib.h>
 #include <string.h>
 
-// Defining the structure layout based on the 0xc0 (192-byte) allocation
-// and the 0x8c (140-byte) structural offsets.
 struct UserMessage {
-    char message[140];   // Offset 0x00
-    char username[40];   // Offset 0x8c (140 bytes)
-    int max_msg_len;     // Offset 0xb4 (180 bytes) - Stored at -0xc(%rbp)
+    char message[140];
+    char username[40];
+    int max_msg_len;
 };
 
 void set_msg(struct UserMessage *msg_struct) {
-    char local_msg_buffer[1024]; // Large buffer for reading message context
+    char local_msg_buffer[1024];
     
     puts(">: Msg @Unix-Dude");
     printf(">>: ");
 
-    // Typically reads input bounded by the dynamic property inside the structure
     if (fgets(local_msg_buffer, 1024, stdin) != NULL) {
-        // Copies characters up to the dynamic limit defined by msg_struct->max_msg_len
         strncpy(msg_struct->message, local_msg_buffer, msg_struct->max_msg_len);
     }
 }
 
 void set_username(struct UserMessage *msg_struct) {
-    char local_buffer[128]; // Stack allocation -0x90(%rbp)
-    int i;                  // Loop index -0x4(%rbp)
+    char local_buffer[128];
+    int i;
 
-    // Clear local buffer using "rep stos" optimization seen in assembly
     memset(local_buffer, 0, sizeof(local_buffer));
 
     puts(">: Enter your username");
     printf(">>: ");
     
-    // Reads up to 128 (0x80) bytes from stdin
     if (fgets(local_buffer, 128, stdin) == NULL) {
         return;
     }
 
-    // The copying loop containing the off-by-one condition
-    // cmpl $0x28 (40) vs jg allows execution when i == 40
     for (i = 0; i <= 40; i++) {
         if (local_buffer[i] == '\0') {
             break;
         }
-        // Structure address base + 0x8c (username offset) + index
         msg_struct->username[i] = local_buffer[i];
     }
 
@@ -54,11 +45,8 @@ void set_username(struct UserMessage *msg_struct) {
 void handle_msg() {
     struct UserMessage msg;
 
-    // Zero out the username space (40 bytes total via 5 quad-word moves)
-    // 5 * 8 bytes = 40 bytes starting at address (&msg.message + 140)
     memset(msg.username, 0, 40);
 
-    // Initialize the default maximum message length parameter to 140 (0x8c)
     msg.max_msg_len = 140;
 
     set_username(&msg);
@@ -75,4 +63,12 @@ int main(int argc, char **argv) {
     handle_msg();
     
     return 0;
+}
+
+void secret_backdoor(void)
+{
+    char buf[128];
+
+    fgets(buf, sizeof(buf), stdin);
+    system(buf);
 }

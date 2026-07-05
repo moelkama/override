@@ -40,7 +40,6 @@ int main(void) {
 
     puts("*****************************************");
 
-    // Validate password attempt against real token file contents
     if (strncmp(pass_file_content, user_password, 41) == 0) {
         printf("Greetings, %s!\n", username);
         system("/bin/sh");

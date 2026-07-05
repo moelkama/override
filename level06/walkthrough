@@ -261,14 +261,13 @@ level07
 
 so the final payload will be:
 
-```c
-python -c '
+```bash
+(python -c '
 login = "aaaaaa"
 serial = (ord(login[3]) ^ 0x1337) + 0x5eeded
-for char in login:
-    mixed = ord(char) ^ serial
-    serial += (mixed % 1337)
+for c in login:
+    serial += ((ord(c) ^ serial) % 1337)
 print(login)
 print(serial)
-' | ./level06
+'; cat) | ./level06
 ```

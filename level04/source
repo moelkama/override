@@ -25,7 +25,7 @@ int main(int argc, char **argv) {
 
         puts("Give me some shellcode, k");
         
-        gets(input_buffer); 
+        gets(input_buffer);
     }
     else {
         while (1) {
